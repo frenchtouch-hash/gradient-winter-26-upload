@@ -95,18 +95,64 @@ var MAX_IMAGE_MB = 40, MAX_VIDEO_MB = 1000, CONCURRENCY = 3;
 var ALLOWED = /\.(jpe?g|png|gif|mp4|mov)$/i, VIDEO = /\.(mp4|mov)$/i;
 // ------------------------------------------------------------------------
 
-// Back link: ?back=<https url on impul.co / *.impul.co>  or  ?attendee=<id>; else the landing page.
+// Back link priority:
+//   1. ?back=<https url on impul.co / *.impul.co>, URL-encoded or not. If the back value carried its own
+//      "?attendee=" that the browser split into our query string, that attendee is re-attached.
+//   2. ?attendee=<id> (alphanumeric) -> this attendee's personal gallery.
+//   3. document.referrer, if it is an https impul.co gallery URL (personal .../pages/<org>/<event>/gallery or gallery.impul.co).
+//   4. The generic public gallery (LANDING).
+var PERSONAL_GALLERY = "https://signup.impul.co/pages/elypwuay/gradient-winter-26/gallery";
+function isImpulHttps(u) { return u.protocol === "https:" && (u.hostname === "impul.co" || /\.impul\.co$/.test(u.hostname)); }
+function isGalleryUrl(u) {
+  if (!isImpulHttps(u)) return false;
+  return u.hostname === "gallery.impul.co" || /^\/pages\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/gallery\/?$/.test(u.pathname);
+}
+function parseQuery(q) {
+  var out = [];
+  q.replace(/^\?/, "").split("&").forEach(function (p) {
+    if (!p) return;
+    var i = p.indexOf("=");
+    out.push(i < 0 ? [p, ""] : [p.slice(0, i), p.slice(i + 1)]);
+  });
+  return out;
+}
+function safeDecode(v) { try { return decodeURIComponent(v.replace(/\+/g, "%20")); } catch (e) { return v; } }
 function safeBack() {
-  var q = location.search.replace(/^\?/, ""), raw = null;
-  q.split("&").forEach(function (p) { if (p.indexOf("back=") === 0 && raw === null) raw = p.slice(5); });
-  if (raw) {
-    try {
-      var u = new URL(decodeURIComponent(raw));
-      if (u.protocol === "https:" && (u.hostname === "impul.co" || /\.impul\.co$/.test(u.hostname))) return u.toString();
-    } catch (e) {}
+  var q = location.search.replace(/^\?/, "");
+  var params = parseQuery(q), raw = null, backIdx = -1;
+  // Raw "back=" value: everything after "back=" up to the next "&" that starts one of OUR params.
+  // (An unencoded back URL keeps its own "?x=y&attendee=z" intact.)
+  var bi = ("&" + q).search(/&(back=)/);
+  if (bi >= 0) {
+    var rest = ("&" + q).slice(bi + 1 + 5);
+    var cut = rest.search(/&(attendee|back)=/);
+    raw = cut >= 0 ? rest.slice(0, cut) : rest;
   }
-  var m = q.match(/(?:^|&)attendee=([A-Za-z0-9_-]+)/);
-  if (m) return LANDING + "?attendee=" + m[1];
+  var ourAttendee = null;
+  params.forEach(function (p) { if (p[0] === "attendee" && ourAttendee === null) ourAttendee = safeDecode(p[1]); });
+  if (raw) {
+    var cands = [raw], d = raw;
+    for (var k = 0; k < 2; k++) { d = safeDecode(d); if (cands.indexOf(d) < 0) cands.push(d); }
+    for (var j = 0; j < cands.length; j++) {
+      try {
+        var u = new URL(cands[j]);
+        if (!isImpulHttps(u)) continue;
+        // Recover an attendee that an unencoded back URL leaked into our own query string.
+        if (ourAttendee && /^[A-Za-z0-9]+$/.test(ourAttendee) && !u.searchParams.has("attendee") &&
+            /\/gallery\/?$/.test(u.pathname)) {
+          u.searchParams.set("attendee", ourAttendee);
+        }
+        return u.toString();
+      } catch (e) {}
+    }
+  }
+  if (ourAttendee && /^[A-Za-z0-9]+$/.test(ourAttendee)) return PERSONAL_GALLERY + "?attendee=" + ourAttendee;
+  try {
+    if (document.referrer) {
+      var r = new URL(document.referrer);
+      if (isGalleryUrl(r)) return r.toString();
+    }
+  } catch (e) {}
   return LANDING;
 }
 var BACK = safeBack();
