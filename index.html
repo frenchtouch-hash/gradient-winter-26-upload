@@ -6,47 +6,52 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
-<title>Share your photos – Gradient Winter 26</title>
+<title>Share your photos — Gradient Winter 26</title>
 <style>
   *,*::before,*::after { box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
-  body { margin:0; background:#fff; color:#020817; line-height:1.5;
-         font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"; }
-  main { padding:24px 24px 96px; display:flex; flex-direction:column; gap:4px; }
-  @media (min-width:768px) { main { max-width:60%; margin:0 auto; } }
-  header { padding-top:8px; }
+  body { margin:0; background:#fff; color:#17203a; line-height:1.5; font-family:Arial,sans-serif;
+         display:flex; flex-direction:column; min-height:100dvh; }
+  main { width:100%; max-width:72rem; margin:0 auto; padding:48px 24px 40px; flex:1 0 auto; }
+  @media (min-width:768px) { main { padding:80px 40px 56px; } }
+  header { display:flex; flex-direction:column; gap:16px; max-width:42rem; padding-bottom:40px; }
+  @media (min-width:768px) { header { padding-bottom:56px; } }
   header img.logo { display:block; height:auto; width:12rem; max-width:100%; max-height:8rem; object-fit:contain; object-position:left; }
-  h1 { margin:16px 0 0; max-width:22rem; font-size:3rem; line-height:1.1; font-weight:700; letter-spacing:normal; color:#020817; }
-  .caption { margin:16px 0 0; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:48px; padding:0 24px; border-radius:0.5rem;
-         font:inherit; font-size:16px; font-weight:700; text-decoration:none; cursor:pointer; border:2px solid #2f3a8f; }
-  .btn-primary { background:#2f3a8f; color:#fff; box-shadow:0 1px 3px rgba(0,0,0,.15); }
-  .btn-primary:hover { background:#252e73; border-color:#252e73; }
-  .btn-outline { background:#fff; color:#2f3a8f; }
-  .btn-outline:hover { background:#f1f5f9; }
+  h1 { margin:16px 0 0; max-width:22rem; font-size:3rem; line-height:1.1; font-weight:700; letter-spacing:normal; color:#17203a; }
+  .caption { margin:0; max-width:36rem; font-size:16px; line-height:1.625; color:#556078; }
+  @media (min-width:768px) { .caption { font-size:18px; } }
+  .divider { height:1px; width:100%; background:#dce1ed; margin-bottom:32px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px 20px; border-radius:0.75rem;
+         font:inherit; font-size:16px; font-weight:500; text-decoration:none; cursor:pointer; border:1px solid transparent;
+         transition:background-color .15s,border-color .15s,color .15s; }
+  .btn-primary { background:#2e398e; color:#fff; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .btn-primary:hover { background:#262f75; }
+  .btn-outline { background:#fff; color:#17203a; border-color:#dde2ee; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .btn-outline:hover { background:#eaedf6; }
   .btn[disabled] { opacity:.5; cursor:default; }
   .btn-block { width:100%; }
-  .back { margin-top:16px; align-self:flex-start; }
-  .card { margin-top:16px; display:flex; flex-direction:column; gap:12px; border-radius:16px; border:2px solid rgba(47,58,143,.15); background:#f8fafc; padding:16px; }
-  .card-title { font-size:16px; font-weight:800; color:#020817; margin:0; }
-  .card-copy { margin:0; font-size:14px; color:#334155; }
+  .back { margin-bottom:32px; align-self:flex-start; }
+  .card { display:flex; flex-direction:column; gap:12px; border-radius:0.75rem; background:#eaedf6; padding:20px; max-width:42rem; }
+  .card-title { font-size:20px; font-weight:700; letter-spacing:-0.01em; color:#17203a; margin:0; }
+  .card-copy { margin:0 0 4px; font-size:16px; line-height:1.625; color:#556078; }
   ul#list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
-  li.item { display:flex; align-items:center; gap:12px; background:#fff; border-radius:12px; padding:8px; box-shadow:0 1px 2px rgba(15,23,42,.08); }
-  li.item .thumb { flex:none; width:48px; height:48px; border-radius:8px; background:#f1f5f9; object-fit:cover; display:flex; align-items:center; justify-content:center; font-size:22px; overflow:hidden; }
+  li.item { display:flex; align-items:center; gap:12px; background:#fff; border-radius:0.75rem; padding:8px; box-shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1); }
+  li.item .thumb { flex:none; width:48px; height:48px; border-radius:0.5rem; background:#eaedf6; object-fit:cover; display:flex; align-items:center; justify-content:center; font-size:22px; overflow:hidden; }
   li.item .thumb img { width:100%; height:100%; object-fit:cover; }
   li.item .meta { flex:1; min-width:0; }
-  li.item .name { font-size:14px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  li.item .st { font-size:12px; color:#64748b; }
+  li.item .name { font-size:14px; font-weight:700; color:#17203a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  li.item .st { font-size:12px; color:#556078; }
   li.item .st.ok { color:#15803d; font-weight:700; } li.item .st.bad { color:#b91c1c; font-weight:700; }
-  progress { width:100%; height:6px; margin-top:4px; accent-color:#2f3a8f; }
-  li.item button.mini { flex:none; border:0; background:#f1f5f9; color:#2f3a8f; font:inherit; font-size:13px; font-weight:700; border-radius:9999px; padding:6px 12px; cursor:pointer; }
-  .done-card { display:none; margin-top:16px; border-radius:16px; padding:20px; text-align:center; background:linear-gradient(135deg,#eceefa,#f5f6fc); border:2px solid rgba(47,58,143,.15); }
-  .done-card h2 { margin:0 0 4px; font-size:20px; font-weight:800; }
-  .done-card p { margin:0 0 14px; font-size:14px; color:#334155; }
+  progress { width:100%; height:6px; margin-top:4px; accent-color:#2e398e; }
+  li.item button.mini { flex:none; border:1px solid #dde2ee; background:#fff; color:#17203a; font:inherit; font-size:13px; font-weight:500; border-radius:0.75rem; padding:6px 12px; cursor:pointer; }
+  .done-card { display:none; margin-top:24px; max-width:42rem; border-radius:0.75rem; padding:24px 20px; text-align:center; background:#fff; border:1px solid #dce1ed; }
+  .done-card h2 { margin:0 0 6px; font-size:24px; font-weight:700; letter-spacing:-0.01em; color:#17203a; }
+  .done-card p { margin:0 0 16px; font-size:16px; line-height:1.625; color:#556078; }
   .note:empty, ul#list:empty { display:none; }
-  .note { font-size:13px; color:#b91c1c; margin:0; min-height:0; }
-  footer { position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; width:100%; justify-content:center; align-items:center; gap:4px; background:#fff; padding:16px; color:#000; font-size:14px; line-height:20px; }
-  footer img { margin-left:-2px; margin-bottom:2px; height:20px; width:auto; filter:brightness(0); opacity:.85; }
+  .note { font-size:14px; color:#b91c1c; margin:0; min-height:0; }
+  footer { flex-shrink:0; border-top:1px solid #dce1ed; }
+  footer p { max-width:72rem; margin:0 auto; padding:24px; font-size:14px; color:#556078; }
+  @media (min-width:768px) { footer p { padding:24px 40px; } }
 </style>
 </head>
 <body>
@@ -54,13 +59,15 @@
   <header>
     <img class="logo" alt="Impulse" src="impulse-logo.svg">
     <h1>Share your photos</h1>
-    <p class="caption">Share your photos from <span style="color:#2f3a8f;font-weight:700">Gradient Winter 26</span> — they'll be added to the event gallery.</p>
+    <p class="caption">Share your photos from Gradient Winter 26. They'll be added to the event gallery.</p>
   </header>
+
+  <div class="divider" aria-hidden="true"></div>
 
   <a id="back-top" class="btn btn-outline back" href="#">← Back to gallery</a>
 
   <section class="card" id="picker">
-    <p class="card-title">📸 Add photos or videos</p>
+    <p class="card-title">Add photos or videos</p>
     <p class="card-copy">Pick as many as you like (JPG, PNG, GIF, MP4 or MOV). Only share pictures from the event.</p>
     <input id="file" type="file" multiple accept="image/jpeg,image/png,image/gif,video/mp4,video/quicktime,.jpg,.jpeg,.png,.gif,.mp4,.mov" hidden>
     <button id="choose" type="button" class="btn btn-primary btn-block">Choose photos</button>
@@ -70,13 +77,13 @@
   </section>
 
   <section class="done-card" id="done" role="status">
-    <h2>🎉 Thank you!</h2>
+    <h2>Thank you!</h2>
     <p id="done-text">Your photos are on their way. They can take a few minutes to show up in the gallery.</p>
     <a id="back-done" class="btn btn-primary btn-block" href="#">Back to gallery</a>
   </section>
 </main>
 
-<footer role="contentinfo"><span>Curated for you by</span><img alt="Impulse" src="impulse-logo.svg"></footer>
+<footer role="contentinfo"><p>Gradient Winter 26 · Event gallery</p></footer>
 
 <script>
 // ---- CONFIG (public: this file is served as-is) ------------------------
